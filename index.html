@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDEFF3">
+<title>فلوسي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEFF3; --card:#FFFFFF; --card2:#F4F5F8; --line:#E3E6EB;
+  --txt:#101319; --txt2:#333A46; --mut:#6E7684; --acc:#0FA968; --acc-ink:#FFFFFF;
+  --chip:#F1F3F6; --acc-soft:rgba(15,169,104,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:'Cairo','Noto Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.app{max-width:430px;margin:0 auto;padding:6px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 4px}
+.brand{display:flex;align-items:center;gap:8px}
+.logo{width:30px;height:30px;border-radius:10px;background:linear-gradient(145deg,var(--acc),#33c487);display:grid;place-items:center;font-size:15px;font-weight:900;color:var(--acc-ink)}
+.brand b{font-size:15px;font-weight:800}
+.mchip{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--txt2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.mchip svg{width:14px;height:14px}
+main{padding-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 12px 10px}
+.today{padding:12px 15px 13px}
+.today-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--mut)}
+.delta{font-size:10px;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:2px 7px}
+.num{font-size:29px;font-weight:800;letter-spacing:-.6px;margin-top:2px;font-variant-numeric:tabular-nums}
+.num span{font-size:12px;color:var(--mut);font-weight:600;margin-inline-start:5px}
+.sub2{font-size:10.5px;color:var(--mut);font-weight:600;margin-top:3px}
+.note{display:flex;align-items:center;gap:9px;padding:11px 13px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 12px 10px}
+.note-ic{width:30px;height:30px;border-radius:9px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:0 0 auto}
+.note-ic svg{width:16px;height:16px}
+.t1{font-size:11.5px;font-weight:800}
+.t2{font-size:10px;color:var(--mut);font-weight:600;margin-top:1px}
+.lhead{display:flex;align-items:baseline;justify-content:space-between;padding:8px 16px 6px}
+.lhead b{font-size:13px;font-weight:800}
+.lhead span{font-size:10.5px;color:var(--mut);font-weight:600}
+.list{padding:0 14px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:none}
+.av{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;flex:0 0 auto;background:var(--acc-soft);color:#0B7D4E}
+.row-main{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.row-name{font-size:13px;font-weight:700}
+.row-sub{font-size:10.5px;color:var(--mut);font-weight:600}
+.row-val{font-size:13px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row-val i{font-style:normal;font-size:10px;color:var(--mut);font-weight:700}
+.budget{padding:12px 15px 14px}
+.lhead-in{padding:0 0 9px}
+.bar{height:7px;border-radius:99px;background:var(--bg);overflow:hidden}
+.bar-fill{height:100%;background:var(--acc);border-radius:99px;transition:width .25s}
+.facts3{display:flex;justify-content:space-between;margin-top:11px}
+.facts3 div{display:flex;flex-direction:column;gap:2px}
+.facts3 span{font-size:10px;color:var(--mut);font-weight:600}
+.facts3 b{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.acc{color:var(--acc)}
+.shop{padding:12px 14px 0}
+.shop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.chip-soft{font-size:10.5px;font-weight:700;color:var(--acc);background:var(--acc-soft);border-radius:8px;padding:4px 9px}
+.addrow{display:flex;gap:8px;margin-bottom:4px}
+.input{flex:1 1 auto;min-width:0;height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--line);padding:0 12px;font-family:inherit;font-size:13px;font-weight:600;color:var(--txt)}
+.input::placeholder{color:#A2A9B4}
+.add{width:44px;height:44px;flex:0 0 auto;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer}
+.shop-rows{margin-top:6px}
+.shop-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.check{width:22px;height:22px;flex:0 0 auto;border-radius:50%;border:2px solid #D6DAE1;background:var(--card);color:var(--acc-ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.check svg{width:12px;height:12px}
+.shop-row.done .check{background:var(--acc);border-color:var(--acc)}
+.shop-name{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700}
+.shop-name i{font-style:normal;font-size:10.5px;color:var(--mut);font-weight:600;margin-inline-start:6px}
+.shop-row.done .shop-name{text-decoration:line-through;color:var(--mut)}
+.shop-price{font-size:12.5px;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums;white-space:nowrap}
+.shop-price i{font-style:normal;font-size:9.5px;color:var(--mut);font-weight:700}
+.more{border:0;background:transparent;color:var(--mut);font-size:16px;font-weight:700;padding:0 2px 6px;line-height:1;cursor:pointer}
+.shop-edit{gap:8px}
+.input-sm{height:38px;max-width:110px}
+.save{height:38px;padding:0 14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.del{border:0;background:transparent;color:#C0392B;font-family:inherit;font-size:11.5px;font-weight:800;padding:0 4px;cursor:pointer}
+.shop-foot{display:flex;align-items:center;justify-content:space-between;padding:11px 0 12px;border-top:1px solid var(--line)}
+.shop-foot span{font-size:11.5px;color:var(--mut);font-weight:700}
+.shop-foot b{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums}
+.goal{padding:12px 15px 14px}
+.goal-name{font-size:15px;font-weight:800;margin-top:6px}
+.goal .bar{margin:8px 0 7px}
+.mini{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.mini-ic{width:32px;height:32px;border-radius:10px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:0 0 auto}
+.mini-ic svg{width:16px;height:16px}
+.mini-val{margin-inline-start:auto;font-size:13px;font-weight:800;color:var(--acc)}
+.actions{display:flex;gap:8px;padding:4px 12px 10px}
+.btn{flex:1 1 0;height:46px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.btn-ghost{flex:1 1 0;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt2);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.foot{text-align:center;font-size:10px;color:var(--mut);font-weight:600;padding:6px 16px 16px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;gap:4px;max-width:430px;margin:0 auto;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.tab{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border:0;background:transparent;color:var(--mut);font-family:inherit;font-size:10.5px;font-weight:700;cursor:pointer;border-radius:12px}
+.tab svg{width:20px;height:20px}
+.tab.on{color:var(--acc);background:var(--acc-soft)}
+.empty{font-size:11.5px;color:var(--mut);font-weight:600;text-align:center;padding:16px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="logo">ف</span><b>فلوسي</b></div>
+    <span class="mchip" id="mchip"></span>
+  </header>
+  <main id="view"></main>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<script>
+const ICONS = {
+  today:'<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',
+  month:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  bag:'<path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  save:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>'
+};
+const icon = (n) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONS[n] + '</svg>';
+const money = (n) => Number(n || 0).toLocaleString('en-US');
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const arDate = (iso) => {
+  const d = new Date(iso + 'T12:00:00');
+  return d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' });
+};
+const arTime = (iso) => new Date(iso).toLocaleTimeString('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
+const monthName = () => new Date().toLocaleDateString('ar-EG-u-nu-latn', { month: 'long', year: 'numeric' });
+
+/* ---------- data ---------- */
+const CFG = window.FLOUSY_CONFIG || null;
+const SEED = {
+  expenses: [
+    { id: 'e1', title: 'ساندوتش', category: 'أكل', amount: 30, spent_at: todayISO() + 'T15:45:00' },
+    { id: 'e2', title: 'سوبرماركت', category: 'سوبرماركت', amount: 145, spent_at: todayISO() + 'T14:10:00' },
+    { id: 'e3', title: 'غدا', category: 'أكل', amount: 60, spent_at: todayISO() + 'T12:40:00' },
+    { id: 'e4', title: 'كتب — جامعة', category: 'كتب', amount: 120, spent_at: todayISO() + 'T11:20:00' },
+    { id: 'e5', title: 'قهوة', category: 'قهوة', amount: 35, spent_at: todayISO() + 'T10:05:00' },
+    { id: 'e6', title: 'مواصلات', category: 'مواصلات', amount: 15, spent_at: todayISO() + 'T08:30:00' }
+  ],
+  shopping: [
+    { id: 's1', title: 'زيت', qty: '2 لتر', price: 180, done: false },
+    { id: 's2', title: 'أرز', qty: '5 كيلو', price: 150, done: true },
+    { id: 's3', title: 'سكر', qty: '2 كيلو', price: 70, done: true },
+    { id: 's4', title: 'مسحوق غسيل', qty: '1', price: 220, done: false },
+    { id: 's5', title: 'شامبو', qty: '1', price: 160, done: false },
+    { id: 's6', title: 'لمبات', qty: '4', price: 120, done: false },
+    { id: 's7', title: 'ورق تواليت', qty: '1', price: 90, done: false },
+    { id: 's8', title: 'صابون', qty: '3', price: 60, done: true }
+  ],
+  goals: [
+    { id: 'g1', title: 'PlayStation 5', target: 25400, saved: 8500, weekly: 700, main: true },
+    { id: 'g2', title: 'طوارئ', target: 5000, saved: 1200, weekly: 100, main: false },
+    { id: 'g3', title: 'سفر', target: 8000, saved: 400, weekly: 50, main: false }
+  ]
+};
+
+const api = {
+  async get(table) {
+    if (!CFG) return local.get(table);
+    const res = await fetch(CFG.url + '/rest/v1/' + table + '?select=*&order=created_at.asc', { headers: api.headers() });
+    if (!res.ok) throw new Error(await res.text());
+    return res.json();
+  },
+  headers() { return { apikey: CFG.key, Authorization: 'Bearer ' + CFG.key, 'Content-Type': 'application/json', Prefer: 'return=representation' }; },
+  async insert(table, row) {
+    if (!CFG) return local.insert(table, row);
+    const res = await fetch(CFG.url + '/rest/v1/' + table, { method: 'POST', headers: api.headers(), body: JSON.stringify(row) });
+    if (!res.ok) throw new Error(await res.text());
+    return (await res.json())[0];
+  },
+  async update(table, id, patch) {
+    if (!CFG) return local.update(table, id, patch);
+    const res = await fetch(CFG.url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: api.headers(), body: JSON.stringify(patch) });
+    if (!res.ok) throw new Error(await res.text());
+    return true;
+  },
+  async remove(table, id) {
+    if (!CFG) return local.remove(table, id);
+    const res = await fetch(CFG.url + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: api.headers() });
+    if (!res.ok) throw new Error(await res.text());
+    return true;
+  }
+};
+
+const local = {
+  key: 'flousy.v1',
+  read() {
+    try { const raw = localStorage.getItem(this.key); if (raw) return JSON.parse(raw); } catch (e) {}
+    const fresh = JSON.parse(JSON.stringify(SEED));
+    this.write(fresh); return fresh;
+  },
+  write(db) { try { localStorage.setItem(this.key, JSON.stringify(db)); } catch (e) {} },
+  get(table) { return Promise.resolve(this.read()[table] || []); },
+  insert(table, row) {
+    const db = this.read(); const item = Object.assign({ id: 'x' + Date.now() }, row);
+    (db[table] = db[table] || []).push(item); this.write(db); return Promise.resolve(item);
+  },
+  update(table, id, patch) {
+    const db = this.read();
+    db[table] = (db[table] || []).map((r) => r.id === id ? Object.assign({}, r, patch) : r);
+    this.write(db); return Promise.resolve(true);
+  },
+  remove(table, id) {
+    const db = this.read();
+    db[table] = (db[table] || []).filter((r) => r.id !== id);
+    this.write(db); return Promise.resolve(true);
+  }
+};
+
+const state = { route: (location.hash || '#today').slice(1), expenses: [], shopping: [], goals: [], busy: false };
+const BUDGET = 4500;
+
+async function load() {
+  try {
+    const [expenses, shopping, goals] = await Promise.all([api.get('expenses'), api.get('shopping'), api.get('goals')]);
+    state.expenses = expenses || []; state.shopping = shopping || []; state.goals = goals || [];
+  } catch (err) {
+    console.error(err);
+  }
+  render();
+}
+
+/* ---------- views ---------- */
+function todayView() {
+  const today = state.expenses.filter((e) => (e.spent_at || '').slice(0, 10) === todayISO());
+  const total = today.reduce((s, e) => s + Number(e.amount), 0);
+  const monthTotal = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const left = Math.max(BUDGET - monthTotal, 0);
+  const pct = Math.min(Math.round((monthTotal / BUDGET) * 100), 100);
+  return `
+  <section class="card today">
+    <div class="today-head"><span>مصاريف النهاردة</span><span class="delta">${today.length} مصاريف</span></div>
+    <p class="num">${money(total)}<span>ج.م</span></p>
+    <p class="sub2">${arDate(todayISO())}</p>
+  </section>
+  <div class="note">
+    <span class="note-ic">${icon('chat')}</span>
+    <div><p class="t1">بتسجل من واتساب</p><p class="t2">ابعت المصروف هنا وأنا أضيفه بنفسي</p></div>
+  </div>
+  <div class="lhead"><b>الحركة</b><span>${today.length} مصاريف</span></div>
+  <section class="card list">
+    ${today.length ? today.map((e) => `
+      <div class="row">
+        <span class="av">${(e.category || e.title || '؟').slice(0, 1)}</span>
+        <span class="row-main"><span class="row-name">${e.title}</span><span class="row-sub">${e.spent_at ? arTime(e.spent_at) : ''}</span></span>
+        <span class="row-val">${money(e.amount)} <i>ج.م</i></span>
+      </div>`).join('') : '<p class="empty">مفيش مصاريف النهاردة</p>'}
+  </section>
+  <section class="card budget">
+    <div class="lhead lhead-in"><b>ميزانية الشهر</b><span>متبقي ${money(left)} ج.م</span></div>
+    <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <div class="facts3">
+      <div><span>الميزانية</span><b>${money(BUDGET)}</b></div>
+      <div><span>صرفت</span><b>${money(monthTotal)}</b></div>
+      <div><span>متبقي</span><b class="acc">${money(left)}</b></div>
+    </div>
+  </section>`;
+}
+
+function monthView() {
+  const total = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
+  const left = Math.max(BUDGET - total, 0);
+  const pct = Math.min(Math.round((total / BUDGET) * 100), 100);
+  const byCat = {};
+  state.expenses.forEach((e) => { const k = e.category || 'تاني'; byCat[k] = (byCat[k] || 0) + Number(e.amount); });
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  const byDay = {};
+  state.expenses.forEach((e) => { const k = (e.spent_at || '').slice(0, 10); byDay[k] = (byDay[k] || 0) + Number(e.amount); });
+  const days = Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0]));
+  return `
+  <section class="card budget">
+    <div class="lhead lhead-in"><b>${monthName()}</b><span>فاضل <span dir="ltr">${100 - pct}%</span></span></div>
+    <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <div class="facts3">
+      <div><span>الميزانية</span><b>${money(BUDGET)}</b></div>
+      <div><span>صرفت</span><b>${money(total)}</b></div>
+      <div><span>متبقي</span><b class="acc">${money(left)}</b></div>
+    </div>
+  </section>
+  <div class="lhead"><b>بالفئة</b><span>${cats.length} فئات</span></div>
+  <section class="card list">
+    ${cats.length ? cats.map(([name, value]) => `
+      <div class="row"><span class="row-main"><span class="row-name">${name}</span></span>
+      <span class="row-val">${money(value)} <i>ج.م</i></span></div>`).join('') : '<p class="empty">مفيش بيانات</p>'}
+  </section>
+  <div class="lhead"><b>باليوم</b><span>${days.length} يوم</span></div>
+  <section class="card list">
+    ${days.length ? days.map(([day, value]) => `
+      <div class="row"><span class="row-main"><span class="row-name">${arDate(day)}</span></span>
+      <span class="row-val">${money(value)} <i>ج.م</i></span></div>`).join('') : '<p class="empty">مفيش بيانات</p>'}
+  </section>`;
+}
+
+function shoppingView() {
+  const list = state.shopping;
+  const total = list.reduce((s, i) => s + Number(i.price), 0);
+  const bought = list.filter((i) => i.done).length;
+  const left = list.filter((i) => !i.done).reduce((s, i) => s + Number(i.price), 0);
+  return `
+  <div class="lhead"><b>طلبات البيت</b><span>إجمالي ${money(total)} ج.م</span></div>
+  <section class="card shop">
+    <div class="shop-head">
+      <span class="chip-soft">${bought} من ${list.length} اتشروا</span>
+      <span class="sub2">${money(left)} ج.م لسه</span>
+    </div>
+    <div class="addrow">
+      <input class="input" id="newitem" placeholder="زيت 180" aria-label="حاجة جديدة">
+      <button class="add" id="additem" aria-label="ضيف">+</button>
+    </div>
+    <div class="shop-rows">
+      ${list.length ? list.map((i) => `
+        <div class="shop-row${i.done ? ' done' : ''}" data-id="${i.id}">
+          <button class="check" data-act="toggle" data-id="${i.id}" aria-label="${i.done ? 'شيل العلامة' : 'علّم إنه اتشرى'}">${i.done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>' : ''}</button>
+          <span class="shop-name">${i.title}${i.qty ? '<i>' + i.qty + '</i>' : ''}</span>
+          <span class="shop-price">${money(i.price)} <i>ج.م</i></span>
+          <button class="more" data-act="edit" data-id="${i.id}" aria-label="عدّل">⋯</button>
+        </div>`).join('') : '<p class="empty">القايمة فاضية</p>'}
+    </div>
+    <div class="shop-foot"><span>متبقي تشتريه</span><b>${money(left)} ج.م</b></div>
+  </section>`;
+}
+
+function savingsView() {
+  const main = state.goals.find((g) => g.main) || state.goals[0];
+  const others = state.goals.filter((g) => g !== main);
+  if (!main) return '<p class="empty">مفيش أهداف</p>';
+  const pct = Math.min(Math.round((Number(main.saved) / Number(main.target)) * 100), 100);
+  const rest = Number(main.target) - Number(main.saved);
+  return `
+  <section class="card goal">
+    <div class="today-head"><span>هدفك الأساسي</span><span class="delta">${pct}% خلصت</span></div>
+    <p class="goal-name">${main.title}</p>
+    <p class="num">${money(main.saved)}<span>من ${money(main.target)} ج.م</span></p>
+    <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
+    <p class="sub2">الباقي ${money(rest)} ج.م</p>
+  </section>
+  ${main.weekly ? `<section class="card mini">
+    <span class="mini-ic">${icon('up')}</span>
+    <div><p class="t1">بتحوش ${money(main.weekly)} ج.م في الأسبوع</p><p class="t2">كمّل على نفس المعدل</p></div>
+    <b class="mini-val">+${money(main.weekly)}</b>
+  </section>` : ''}
+  <div class="lhead"><b>أهداف تانية</b><span>${others.length}</span></div>
+  <section class="card list">
+    ${others.length ? others.map((g) => `
+      <div class="row"><span class="row-main">
+        <span class="row-name">${g.title}</span>
+        <span class="row-sub">${money(g.saved)} من ${money(g.target)} ج.م</span></span>
+        <span class="row-val acc">${Math.min(Math.round((Number(g.saved) / Number(g.target)) * 100), 100)}%</span></div>`).join('') : '<p class="empty">مفيش أهداف تانية</p>'}
+  </section>
+  <div class="actions">
+    <button class="btn-ghost" data-act="newgoal">+ هدف جديد</button>
+    <button class="btn" data-act="addsave">حوش مبلغ</button>
+  </div>`;
+}
+
+const TABS = [
+  { id: 'today', label: 'النهاردة', icon: 'today' },
+  { id: 'month', label: 'الشهر', icon: 'month' },
+  { id: 'shopping', label: 'طلبات البيت', icon: 'bag' },
+  { id: 'savings', label: 'التحويش', icon: 'save' }
+];
+
+function render() {
+  document.getElementById('mchip').innerHTML = icon('calendar') + monthName();
+  const view = { today: todayView, month: monthView, shopping: shoppingView, savings: savingsView }[state.route];
+  document.getElementById('view').innerHTML = view() + '<p class="foot">' + (CFG ? 'متزامن على كل أجهزتك' : 'محفوظ على الجهاز ده') + '</p>';
+  document.getElementById('tabs').innerHTML = TABS.map((t) =>
+    `<button class="tab${state.route === t.id ? ' on' : ''}" data-route="${t.id}" aria-current="${state.route === t.id ? 'page' : 'false'}">${icon(t.icon)}<span>${t.label}</span></button>`
+  ).join('');
+  bind();
+}
+
+function bind() {
+  document.querySelectorAll('[data-route]').forEach((el) => el.onclick = () => { state.route = el.dataset.route; window.scrollTo(0, 0); render(); });
+  const addBtn = document.getElementById('additem');
+  if (addBtn) {
+    const input = document.getElementById('newitem');
+    const submit = async () => {
+      const text = (input.value || '').trim(); if (!text) return;
+      const m = text.match(/^(.*?)\s+(\d+)$/);
+      const row = { title: m ? m[1] : text, qty: '', price: m ? Number(m[2]) : 0, done: false };
+      input.value = '';
+      const saved = await api.insert('shopping', row);
+      state.shopping.push(saved); render();
+    };
+    addBtn.onclick = submit;
+    input.onkeydown = (e) => { if (e.key === 'Enter') submit(); };
+  }
+  document.querySelectorAll('[data-act="toggle"]').forEach((el) => el.onclick = async () => {
+    const item = state.shopping.find((i) => String(i.id) === el.dataset.id); if (!item) return;
+    item.done = !item.done; render();
+    await api.update('shopping', item.id, { done: item.done });
+  });
+  document.querySelectorAll('[data-act="edit"]').forEach((el) => el.onclick = () => {
+    const item = state.shopping.find((i) => String(i.id) === el.dataset.id); if (!item) return;
+    const row = el.closest('.shop-row');
+    row.classList.add('shop-edit');
+    row.innerHTML = `<input class="input input-sm" id="p-${item.id}" inputmode="numeric" value="${item.price}" aria-label="السعر">
+      <button class="save" data-save="${item.id}">تم</button>
+      <button class="del" data-del="${item.id}">امسح</button>`;
+    const input = document.getElementById('p-' + item.id);
+    input.focus(); input.select();
+    row.querySelector('[data-save]').onclick = async () => {
+      const price = Number(input.value); item.price = Number.isFinite(price) ? price : item.price;
+      render(); await api.update('shopping', item.id, { price: item.price });
+    };
+    row.querySelector('[data-del]').onclick = async () => {
+      state.shopping = state.shopping.filter((i) => i.id !== item.id); render();
+      await api.remove('shopping', item.id);
+    };
+  });
+}
+
+load();
+</script>
+</body>
+</html>
