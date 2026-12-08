@@ -100,6 +100,11 @@ main{padding-bottom:6px}
 .tab svg{width:20px;height:20px}
 .tab.on{color:var(--acc);background:var(--acc-soft)}
 .empty{font-size:11.5px;color:var(--mut);font-weight:600;text-align:center;padding:16px 0}
+.emptybox{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 14px 22px}
+.emptybox .eb-ic{width:38px;height:38px;border-radius:12px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;margin-bottom:9px}
+.emptybox .eb-ic svg{width:18px;height:18px}
+.emptybox .t1{font-size:12.5px}
+.emptybox .t2{font-size:10.5px;line-height:1.55;max-width:210px;margin-top:3px}
 </style>
 </head>
 <body>
@@ -136,29 +141,9 @@ const monthName = () => new Date().toLocaleDateString('ar-EG-u-nu-latn', { month
 /* ---------- data ---------- */
 const CFG = window.FLOUSY_CONFIG || null;
 const SEED = {
-  expenses: [
-    { id: 'e1', title: 'ساندوتش', category: 'أكل', amount: 30, spent_at: todayISO() + 'T15:45:00' },
-    { id: 'e2', title: 'سوبرماركت', category: 'سوبرماركت', amount: 145, spent_at: todayISO() + 'T14:10:00' },
-    { id: 'e3', title: 'غدا', category: 'أكل', amount: 60, spent_at: todayISO() + 'T12:40:00' },
-    { id: 'e4', title: 'كتب — جامعة', category: 'كتب', amount: 120, spent_at: todayISO() + 'T11:20:00' },
-    { id: 'e5', title: 'قهوة', category: 'قهوة', amount: 35, spent_at: todayISO() + 'T10:05:00' },
-    { id: 'e6', title: 'مواصلات', category: 'مواصلات', amount: 15, spent_at: todayISO() + 'T08:30:00' }
-  ],
-  shopping: [
-    { id: 's1', title: 'زيت', qty: '2 لتر', price: 180, done: false },
-    { id: 's2', title: 'أرز', qty: '5 كيلو', price: 150, done: true },
-    { id: 's3', title: 'سكر', qty: '2 كيلو', price: 70, done: true },
-    { id: 's4', title: 'مسحوق غسيل', qty: '1', price: 220, done: false },
-    { id: 's5', title: 'شامبو', qty: '1', price: 160, done: false },
-    { id: 's6', title: 'لمبات', qty: '4', price: 120, done: false },
-    { id: 's7', title: 'ورق تواليت', qty: '1', price: 90, done: false },
-    { id: 's8', title: 'صابون', qty: '3', price: 60, done: true }
-  ],
-  goals: [
-    { id: 'g1', title: 'PlayStation 5', target: 25400, saved: 8500, weekly: 700, main: true },
-    { id: 'g2', title: 'طوارئ', target: 5000, saved: 1200, weekly: 100, main: false },
-    { id: 'g3', title: 'سفر', target: 8000, saved: 400, weekly: 50, main: false }
-  ]
+  expenses: [],
+  shopping: [],
+  goals: []
 };
 
 /* ---------- session ---------- */
@@ -236,7 +221,7 @@ const api = {
 };
 
 const local = {
-  key: 'flousy.v1',
+  key: 'flousy.v2',
   read() {
     try { const raw = localStorage.getItem(this.key); if (raw) return JSON.parse(raw); } catch (e) {}
     const fresh = JSON.parse(JSON.stringify(SEED));
@@ -313,7 +298,7 @@ function todayView() {
         <span class="av">${(e.category || e.title || '؟').slice(0, 1)}</span>
         <span class="row-main"><span class="row-name">${e.title}</span><span class="row-sub">${e.spent_at ? arTime(e.spent_at) : ''}</span></span>
         <span class="row-val">${money(e.amount)} <i>ج.م</i></span>
-      </div>`).join('') : '<p class="empty">مفيش مصاريف النهاردة</p>'}
+      </div>`).join('') : '<div class="emptybox"><span class="eb-ic">' + icon('chat') + '</span><p class="t1">مفيش مصاريف النهاردة</p><p class="t2">ابعت أول مصروف على واتساب وأنا أسجله هنا</p></div>'}
   </section>
   <section class="card budget">
     <div class="lhead lhead-in"><b>ميزانية الشهر</b><span>متبقي ${money(left)} ج.م</span></div>
@@ -366,14 +351,14 @@ function shoppingView() {
   const bought = list.filter((i) => i.done).length;
   const left = list.filter((i) => !i.done).reduce((s, i) => s + Number(i.price), 0);
   return `
-  <div class="lhead"><b>طلبات البيت</b><span>إجمالي ${money(total)} ج.م</span></div>
+  <div class="lhead"><b>طلبات البيت</b><span>${list.length ? 'إجمالي ' + money(total) + ' ج.م' : 'لسه فاضية'}</span></div>
   <section class="card shop">
-    <div class="shop-head">
+    ${list.length ? `<div class="shop-head">
       <span class="chip-soft">${bought} من ${list.length} اتشروا</span>
       <span class="sub2">${money(left)} ج.م لسه</span>
-    </div>
+    </div>` : ''}
     <div class="addrow">
-      <input class="input" id="newitem" placeholder="زيت 180" aria-label="حاجة جديدة">
+      <input class="input" id="newitem" placeholder="اسم الحاجة والسعر" aria-label="حاجة جديدة">
       <button class="add" id="additem" aria-label="ضيف">+</button>
     </div>
     <div class="shop-rows">
@@ -383,16 +368,23 @@ function shoppingView() {
           <span class="shop-name">${i.title}${i.qty ? '<i>' + i.qty + '</i>' : ''}</span>
           <span class="shop-price">${money(i.price)} <i>ج.م</i></span>
           <button class="more" data-act="edit" data-id="${i.id}" aria-label="عدّل">⋯</button>
-        </div>`).join('') : '<p class="empty">القايمة فاضية</p>'}
+        </div>`).join('') : '<div class="emptybox"><span class="eb-ic">' + icon('bag') + '</span><p class="t1">مفيش طلبات لسه</p><p class="t2">اكتب الحاجة وسعرها هنا، أو ابعتهم على واتساب</p></div>'}
     </div>
-    <div class="shop-foot"><span>متبقي تشتريه</span><b>${money(left)} ج.م</b></div>
+    ${list.length ? `<div class="shop-foot"><span>متبقي تشتريه</span><b>${money(left)} ج.م</b></div>` : ''}
   </section>`;
 }
 
 function savingsView() {
   const main = state.goals.find((g) => g.main) || state.goals[0];
   const others = state.goals.filter((g) => g !== main);
-  if (!main) return '<p class="empty">مفيش أهداف</p>';
+  if (!main) return `
+  <section class="card goal">
+    <div class="emptybox"><span class="eb-ic">${icon('save')}</span><p class="t1">مفيش أهداف لسه</p><p class="t2">قولي بتوفر لإيه وأنا أعملك هدف وأتابعه معاك</p></div>
+  </section>
+  <div class="actions">
+    <button class="btn-ghost" data-act="newgoal">+ هدف جديد</button>
+    <button class="btn" data-act="addsave">حوش مبلغ</button>
+  </div>`;
   const pct = Math.min(Math.round((Number(main.saved) / Number(main.target)) * 100), 100);
   const rest = Number(main.target) - Number(main.saved);
   return `
