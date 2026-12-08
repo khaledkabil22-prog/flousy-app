@@ -246,7 +246,7 @@ const local = {
 };
 
 const state = { route: (location.hash || '#today').slice(1), expenses: [], shopping: [], goals: [], busy: false };
-const BUDGET = 4500;
+const BUDGET = null; /* no monthly budget set yet; put a number here when he sets one */
 
 async function load() {
   if (CFG && !session) { render(); return; }
@@ -279,8 +279,8 @@ function todayView() {
   const today = state.expenses.filter((e) => (e.spent_at || '').slice(0, 10) === todayISO());
   const total = today.reduce((s, e) => s + Number(e.amount), 0);
   const monthTotal = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
-  const left = Math.max(BUDGET - monthTotal, 0);
-  const pct = Math.min(Math.round((monthTotal / BUDGET) * 100), 100);
+  const left = BUDGET == null ? 0 : Math.max(BUDGET - monthTotal, 0);
+  const pct = BUDGET == null ? 0 : Math.min(Math.round((monthTotal / BUDGET) * 100), 100);
   return `
   <section class="card today">
     <div class="today-head"><span>مصاريف النهاردة</span><span class="delta">${today.length} مصاريف</span></div>
@@ -300,6 +300,11 @@ function todayView() {
         <span class="row-val">${money(e.amount)} <i>ج.م</i></span>
       </div>`).join('') : '<div class="emptybox"><span class="eb-ic">' + icon('chat') + '</span><p class="t1">مفيش مصاريف النهاردة</p><p class="t2">ابعت أول مصروف على واتساب وأنا أسجله هنا</p></div>'}
   </section>
+  ${BUDGET == null ? `
+  <section class="card budget">
+    <div class="lhead lhead-in"><b>ميزانية الشهر</b><span>لسه متظبطة</span></div>
+    <div class="emptybox"><span class="eb-ic">${icon('save')}</span><p class="t1">مفيش ميزانية للشهر لسه</p><p class="t2">حدد ميزانية الشهر وأنا أحسبلك الباقي أول بأول</p></div>
+  </section>` : `
   <section class="card budget">
     <div class="lhead lhead-in"><b>ميزانية الشهر</b><span>متبقي ${money(left)} ج.م</span></div>
     <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
@@ -308,13 +313,13 @@ function todayView() {
       <div><span>صرفت</span><b>${money(monthTotal)}</b></div>
       <div><span>متبقي</span><b class="acc">${money(left)}</b></div>
     </div>
-  </section>`;
+  </section>`}`;
 }
 
 function monthView() {
   const total = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
-  const left = Math.max(BUDGET - total, 0);
-  const pct = Math.min(Math.round((total / BUDGET) * 100), 100);
+  const left = BUDGET == null ? 0 : Math.max(BUDGET - total, 0);
+  const pct = BUDGET == null ? 0 : Math.min(Math.round((total / BUDGET) * 100), 100);
   const byCat = {};
   state.expenses.forEach((e) => { const k = e.category || 'تاني'; byCat[k] = (byCat[k] || 0) + Number(e.amount); });
   const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
@@ -323,13 +328,16 @@ function monthView() {
   const days = Object.entries(byDay).sort((a, b) => b[0].localeCompare(a[0]));
   return `
   <section class="card budget">
+    ${BUDGET == null ? `
+    <div class="lhead lhead-in"><b>${monthName()}</b><span>مفيش ميزانية</span></div>
+    <div class="emptybox"><span class="eb-ic">${icon('save')}</span><p class="t1">لسه مفيش ميزانية للشهر</p><p class="t2">حددها وأنا أحسبلك الصرف والباقي أول بأول</p></div>` : `
     <div class="lhead lhead-in"><b>${monthName()}</b><span>فاضل <span dir="ltr">${100 - pct}%</span></span></div>
     <div class="bar"><div class="bar-fill" style="width:${pct}%"></div></div>
     <div class="facts3">
       <div><span>الميزانية</span><b>${money(BUDGET)}</b></div>
       <div><span>صرفت</span><b>${money(total)}</b></div>
       <div><span>متبقي</span><b class="acc">${money(left)}</b></div>
-    </div>
+    </div>`}
   </section>
   <div class="lhead"><b>بالفئة</b><span>${cats.length} فئات</span></div>
   <section class="card list">
